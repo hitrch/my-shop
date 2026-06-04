@@ -3,27 +3,27 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/shop/src",
+  "sourceRoot": "apps/frontend-angular/src",
   "tags": ["scope:shop"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
       "outputs": ["{options.outputPath}"],
       "options": {
-        "outputPath": "dist/apps/shop",
-        "browser": "apps/shop/src/main.ts",
+        "outputPath": "dist/apps/frontend-angular",
+        "browser": "apps/frontend-angular/src/main.ts",
         "polyfills": ["zone.js"],
-        "tsConfig": "apps/shop/tsconfig.app.json",
+        "tsConfig": "apps/frontend-angular/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/shop/public"
+            "input": "apps/frontend-angular/public"
           }
         ],
-        "styles": ["apps/shop/src/styles.css"],
-        "server": "apps/shop/src/main.server.ts",
+        "styles": ["apps/frontend-angular/src/styles.css"],
+        "server": "apps/frontend-angular/src/main.server.ts",
         "ssr": {
-          "entry": "apps/shop/src/server.ts"
+          "entry": "apps/frontend-angular/src/server.ts"
         },
         "outputMode": "server"
       },
@@ -65,7 +65,7 @@
       },
       "defaultConfiguration": "development",
       "options": {
-        "proxyConfig": "apps/shop/proxy.conf.json"
+        "proxyConfig": "apps/frontend-angular/proxy.conf.json"
       }
     },
     "extract-i18n": {
@@ -80,7 +80,7 @@
       "options": {
         "buildTarget": "shop:build",
         "port": 4200,
-        "staticFilePath": "dist/apps/shop/browser",
+        "staticFilePath": "dist/apps/frontend-angular/browser",
         "spa": true
       }
     }
