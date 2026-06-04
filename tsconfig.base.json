@@ -15,14 +15,18 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@org/api/products": ["libs/api/products/src/index.ts"],
+      "@org/backend-nest/products": ["libs/backend-nest/products/src/index.ts"],
       "@org/models": ["libs/shared/models/src/index.ts"],
-      "@org/shop/data": ["libs/shop/data/src/index.ts"],
-      "@org/shop/feature-product-detail": [
-        "libs/shop/feature-product-detail/src/index.ts"
+      "@org/frontend-angular/data": ["libs/frontend-angular/data/src/index.ts"],
+      "@org/frontend-angular/feature-product-detail": [
+        "libs/frontend-angular/feature-product-detail/src/index.ts"
       ],
-      "@org/shop/feature-products": ["libs/shop/feature-products/src/index.ts"],
-      "@org/shop/shared-ui": ["libs/shop/shared-ui/src/index.ts"]
+      "@org/frontend-angular/feature-products": [
+        "libs/frontend-angular/feature-products/src/index.ts"
+      ],
+      "@org/frontend-angular/shared-ui": [
+        "libs/frontend-angular/shared-ui/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]

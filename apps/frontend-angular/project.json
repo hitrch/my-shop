@@ -1,10 +1,10 @@
 {
-  "name": "shop",
+  "name": "frontend-angular",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/frontend-angular/src",
-  "tags": ["scope:shop"],
+  "tags": ["scope:frontend-angular"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -52,15 +52,15 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "dependsOn": ["api:serve"],
+      "dependsOn": ["backend-nest:serve"],
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
-          "buildTarget": "shop:build:production"
+          "buildTarget": "frontend-angular:build:production"
         },
         "development": {
-          "buildTarget": "shop:build:development"
+          "buildTarget": "frontend-angular:build:development"
         }
       },
       "defaultConfiguration": "development",
@@ -71,14 +71,14 @@
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
       "options": {
-        "buildTarget": "shop:build"
+        "buildTarget": "frontend-angular:build"
       }
     },
     "serve-static": {
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "shop:build",
+        "buildTarget": "frontend-angular:build",
         "port": 4200,
         "staticFilePath": "dist/apps/frontend-angular/browser",
         "spa": true

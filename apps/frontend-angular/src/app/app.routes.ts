@@ -9,12 +9,12 @@ export const appRoutes: Route[] = [
   {
     path: 'products',
     loadChildren: () =>
-      import('@org/shop/feature-products').then((m) => m.featureProductsRoutes),
+      import('@org/frontend-angular/feature-products').then((m) => m.featureProductsRoutes),
   },
   {
     path: 'products',
     loadChildren: () =>
-      import('@org/shop/feature-product-detail').then(
+      import('@org/frontend-angular/feature-product-detail').then(
         (m) => m.featureProductDetailRoutes,
       ),
   },
