@@ -52,7 +52,6 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "dependsOn": ["backend-nest:serve"],
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "configurations": {

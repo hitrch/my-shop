@@ -30,7 +30,7 @@ cd <your-repository-name>
 # Install dependencies
 npm install
 
-# Serve the Angular app (simultaneously starts the NestJS backend)
+# Serve the Angular app
 npx nx serve frontend-angular
 
 # Serve the backend only
