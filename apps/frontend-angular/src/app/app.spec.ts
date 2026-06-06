@@ -42,7 +42,7 @@ describe('App', () => {
     expect(footer).toBeTruthy();
     expect(footer?.textContent).toContain('© 2025 Nx Shop Demo');
     expect(footer?.textContent).toContain(
-      'Frontend (Angular) + Backend (Express) + Shared Libraries',
+      'Frontend (Angular) + Backend (Nest.js) + Shared Libraries',
     );
   });
 

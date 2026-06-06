@@ -20,12 +20,7 @@
             "input": "apps/frontend-angular/public"
           }
         ],
-        "styles": ["apps/frontend-angular/src/styles.css"],
-        "server": "apps/frontend-angular/src/main.server.ts",
-        "ssr": {
-          "entry": "apps/frontend-angular/src/server.ts"
-        },
-        "outputMode": "server"
+        "styles": ["apps/frontend-angular/src/styles.css"]
       },
       "configurations": {
         "production": {
