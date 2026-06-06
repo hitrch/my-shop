@@ -25,16 +25,12 @@ export default [
               onlyDependOnLibsWithTags: ['scope:shared'],
             },
             {
-              sourceTag: 'scope:shop',
-              onlyDependOnLibsWithTags: ['scope:shop', 'scope:shared'],
+              sourceTag: 'scope:frontend-angular',
+              onlyDependOnLibsWithTags: ['scope:frontend-angular', 'scope:shared'],
             },
             {
-              sourceTag: 'scope:api',
-              onlyDependOnLibsWithTags: ['scope:api', 'scope:shared'],
-            },
-            {
-              sourceTag: 'type:data',
-              onlyDependOnLibsWithTags: ['type:data'],
+              sourceTag: 'scope:backend-nest',
+              onlyDependOnLibsWithTags: ['scope:backend-nest', 'scope:shared'],
             },
           ],
         },

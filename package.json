@@ -5,7 +5,10 @@
   "scripts": {
     "serve:frontend": "nx serve frontend-angular",
     "serve:backend": "nx serve backend-nest",
-    "serve": "nx run-many -t serve -p frontend-angular,backend-nest"
+    "serve": "nx run-many -t serve -p frontend-angular,backend-nest",
+    "lint:frontend": "nx lint frontend-angular",
+    "lint:backend": "nx lint backend-nest",
+    "lint": "nx run-many -t lint -p frontend-angular,backend-nest"
   },
   "private": true,
   "dependencies": {
