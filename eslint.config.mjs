@@ -26,7 +26,10 @@ export default [
             },
             {
               sourceTag: 'scope:frontend-angular',
-              onlyDependOnLibsWithTags: ['scope:frontend-angular', 'scope:shared'],
+              onlyDependOnLibsWithTags: [
+                'scope:frontend-angular',
+                'scope:shared',
+              ],
             },
             {
               sourceTag: 'scope:backend-nest',
