@@ -21,3 +21,15 @@
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
 <!-- nx configuration end-->
+
+# Project Conventions
+
+- When the user says "Angular" or "the Angular app", they mean `apps/frontend-angular`
+- When the user says "React" or "the React app", they mean `apps/frontend-react`
+
+# Styling
+
+- This project uses Tailwind CSS v4
+- The spacing scale is overridden in `styles.css` via `@theme` so that 1 unit = 1px. Class numbers map directly to pixels: `p-16` = 16px, `gap-32` = 32px, `h-192` = 192px, etc.
+- Always write the pixel value you want as the class number. No mental math needed.
+- `styles.css` includes `@source "../../../libs/frontend-react"` so Tailwind scans lib components.

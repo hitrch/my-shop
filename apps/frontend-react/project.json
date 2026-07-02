@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/frontend-react/src",
   "projectType": "application",
-  "tags": [],
+  "tags": ["scope:frontend-react"],
   "// targets": "to see all targets run: nx show project frontend-react --web",
   "targets": {}
 }

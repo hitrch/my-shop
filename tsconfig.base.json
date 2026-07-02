@@ -26,6 +26,19 @@
       ],
       "@org/frontend-angular/shared-ui": [
         "libs/frontend-angular/shared-ui/src/index.ts"
+      ],
+      "@org/frontend-react/data-access-products": [
+        "libs/frontend-react/data-access-products/src/index.ts"
+      ],
+      "@org/frontend-react/data-access-cart": [
+        "libs/frontend-react/data-access-cart/src/index.ts"
+      ],
+      "@org/frontend-react/ui": ["libs/frontend-react/ui/src/index.ts"],
+      "@org/frontend-react/feature-products": [
+        "libs/frontend-react/feature-products/src/index.ts"
+      ],
+      "@org/frontend-react/feature-product-detail": [
+        "libs/frontend-react/feature-product-detail/src/index.ts"
       ]
     }
   },

@@ -25,6 +25,13 @@ export default [
               onlyDependOnLibsWithTags: ['scope:shared'],
             },
             {
+              sourceTag: 'scope:frontend-react',
+              onlyDependOnLibsWithTags: [
+                'scope:frontend-react',
+                'scope:shared',
+              ],
+            },
+            {
               sourceTag: 'scope:frontend-angular',
               onlyDependOnLibsWithTags: [
                 'scope:frontend-angular',
