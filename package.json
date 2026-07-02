@@ -8,7 +8,7 @@
     "serve:backend-nest": "nx serve backend-nest",
     "serve": "nx run-many -t serve -p frontend-angular,backend-nest",
     "lint:frontend-angular": "nx lint frontend-angular",
-    "lint:frontend-react": "nx lint frontend-react",
+    "lint:frontend-react": "nx run-many -t lint --projects=tag:scope:frontend-react",
     "lint:backend": "nx lint backend-nest",
     "lint": "nx run-many -t lint -p frontend-angular,backend-nest"
   },
