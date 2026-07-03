@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Product } from '@org/models';
 import { ProductCard } from '../ProductCard/ProductCard';
 
@@ -7,7 +8,7 @@ interface ProductGridProps {
   onProductClick: (id: string) => void;
 }
 
-export function ProductGrid({ products, onAddToCart, onProductClick }: ProductGridProps) {
+function ProductGridComponent({ products, onAddToCart, onProductClick }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="text-center py-64 text-gray-500">
@@ -29,3 +30,5 @@ export function ProductGrid({ products, onAddToCart, onProductClick }: ProductGr
     </div>
   );
 }
+
+export const ProductGrid = memo(ProductGridComponent);

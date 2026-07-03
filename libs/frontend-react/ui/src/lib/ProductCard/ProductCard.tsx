@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Product } from '@org/models';
 
 interface ProductCardProps {
@@ -6,7 +7,7 @@ interface ProductCardProps {
   onClick: (id: string) => void;
 }
 
-export function ProductCard({ product, onAddToCart, onClick }: ProductCardProps) {
+function ProductCardComponent({ product, onAddToCart, onClick }: ProductCardProps) {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow flex flex-col">
       <img
@@ -50,3 +51,5 @@ export function ProductCard({ product, onAddToCart, onClick }: ProductCardProps)
     </div>
   );
 }
+
+export const ProductCard = memo(ProductCardComponent);

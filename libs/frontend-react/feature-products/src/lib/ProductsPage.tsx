@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useReducer, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import type { ProductFilter } from '@org/models';
 import {
   useProducts,
   useCategories,
@@ -12,6 +11,11 @@ import {
   LoadingSpinner,
   ErrorMessage,
 } from '@org/frontend-react/ui';
+import {
+  productsFilterReducer,
+  initProductsFilterState,
+} from './productsFilter.reducer';
+import { useDebounce } from './useDebounce';
 
 const PAGE_SIZE = 6;
 
@@ -20,18 +24,15 @@ export function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { addItem } = useCartStore();
 
-  const [filter, setFilter] = useState<ProductFilter>({
-    category: searchParams.get('category') ?? undefined,
-    searchTerm: searchParams.get('search') ?? undefined,
-    minPrice: searchParams.get('minPrice')
-      ? Number(searchParams.get('minPrice'))
-      : undefined,
-    maxPrice: searchParams.get('maxPrice')
-      ? Number(searchParams.get('maxPrice'))
-      : undefined,
-    inStock: searchParams.get('inStock') === 'true' ? true : undefined,
-  });
-  const [page, setPage] = useState(Number(searchParams.get('page') ?? 1));
+  const [state, dispatch] = useReducer(
+    productsFilterReducer,
+    searchParams,
+    initProductsFilterState
+  );
+  const { filter, page } = state;
+
+  const [searchInput, setSearchInput] = useState(filter.searchTerm ?? '');
+  const debouncedSearch = useDebounce(searchInput, 300);
 
   const { data, isLoading, error } = useProducts(filter, page, PAGE_SIZE);
   const { data: categories } = useCategories();
@@ -49,10 +50,20 @@ export function ProductsPage() {
     setSearchParams(params, { replace: true });
   }, [filter, page, setSearchParams]);
 
+  // Dispatch to the reducer only once typing has paused
+  useEffect(() => {
+    dispatch({ type: 'SET_SEARCH_TERM', searchTerm: debouncedSearch || undefined });
+  }, [debouncedSearch]);
+
   function resetFilters() {
-    setFilter({});
-    setPage(1);
+    setSearchInput('');
+    dispatch({ type: 'RESET' });
   }
+
+  const handleProductClick = useCallback(
+    (id: string) => navigate(`/products/${id}`),
+    [navigate]
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-24 py-32 flex gap-32">
@@ -73,11 +84,8 @@ export function ProductsPage() {
           type="text"
           className="w-full rounded-lg bg-white border border-gray-200 px-12 py-8 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-24"
           placeholder="Search products..."
-          value={filter.searchTerm ?? ''}
-          onChange={(e) => {
-            setFilter((f) => ({ ...f, searchTerm: e.target.value || undefined }));
-            setPage(1);
-          }}
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
         />
 
         {/* Category */}
@@ -86,10 +94,12 @@ export function ProductsPage() {
           <select
             className="w-full rounded-lg bg-white border border-gray-200 px-12 py-8 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={filter.category ?? ''}
-            onChange={(e) => {
-              setFilter((f) => ({ ...f, category: e.target.value || undefined }));
-              setPage(1);
-            }}
+            onChange={(e) =>
+              dispatch({
+                type: 'SET_CATEGORY',
+                category: e.target.value || undefined,
+              })
+            }
           >
             <option value="">All categories</option>
             {categories?.map((c) => (
@@ -112,10 +122,9 @@ export function ProductsPage() {
               max={priceRange.max}
               step={5}
               value={filter.maxPrice ?? priceRange.max}
-              onChange={(e) => {
-                setFilter((f) => ({ ...f, maxPrice: Number(e.target.value) }));
-                setPage(1);
-              }}
+              onChange={(e) =>
+                dispatch({ type: 'SET_MAX_PRICE', maxPrice: Number(e.target.value) })
+              }
             />
             <div className="flex justify-between text-xs text-gray-400 mt-4">
               <span>${priceRange.min}</span>
@@ -132,10 +141,12 @@ export function ProductsPage() {
               type="checkbox"
               className="sr-only peer"
               checked={filter.inStock ?? false}
-              onChange={(e) => {
-                setFilter((f) => ({ ...f, inStock: e.target.checked || undefined }));
-                setPage(1);
-              }}
+              onChange={(e) =>
+                dispatch({
+                  type: 'SET_IN_STOCK',
+                  inStock: e.target.checked || undefined,
+                })
+              }
             />
             <div className="w-36 h-20 rounded-full bg-gray-200 peer-checked:bg-blue-600 transition-colors" />
             <div className="absolute top-2 left-2 w-16 h-16 rounded-full bg-white shadow transition-transform peer-checked:translate-x-16" />
@@ -155,7 +166,7 @@ export function ProductsPage() {
             <ProductGrid
               products={data.items}
               onAddToCart={addItem}
-              onProductClick={(id) => navigate(`/products/${id}`)}
+              onProductClick={handleProductClick}
             />
 
             {/* Pagination */}
@@ -164,7 +175,7 @@ export function ProductsPage() {
                 <button
                   className="px-12 py-6 rounded-lg border border-gray-300 text-sm disabled:opacity-40"
                   disabled={page <= 1}
-                  onClick={() => setPage((p) => p - 1)}
+                  onClick={() => dispatch({ type: 'SET_PAGE', page: page - 1 })}
                 >
                   Previous
                 </button>
@@ -174,7 +185,7 @@ export function ProductsPage() {
                 <button
                   className="px-12 py-6 rounded-lg border border-gray-300 text-sm disabled:opacity-40"
                   disabled={page >= data.totalPages}
-                  onClick={() => setPage((p) => p + 1)}
+                  onClick={() => dispatch({ type: 'SET_PAGE', page: page + 1 })}
                 >
                   Next
                 </button>
